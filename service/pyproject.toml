@@ -3,6 +3,7 @@ name = "praxis-rules"
 version = "0.1.0"
 description = "Tenant automation rules engine for EchoForgeX"
 package-mode = false
+license = "Apache-2.0"
 
 [tool.poetry.dependencies]
 python = "^3.12,<3.14"

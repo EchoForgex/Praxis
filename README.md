@@ -55,3 +55,7 @@ Praxis/
 ## Versioning
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Praxis is open source under the [Apache License 2.0](LICENSE). Copyright 2026 EchoForgeX.
