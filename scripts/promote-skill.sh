@@ -12,14 +12,15 @@ fi
 
 SKILL="$1"
 SRC="skills/${SKILL}.md"
-DEST="${HOME}/.claude/skills/${SKILL}.md"
+DEST_DIR="${HOME}/.claude/skills/${SKILL}"
+DEST="${DEST_DIR}/SKILL.md"
 
 if [ ! -f "$SRC" ]; then
   echo "Error: ${SRC} does not exist"
   exit 1
 fi
 
-mkdir -p "${HOME}/.claude/skills"
+mkdir -p "$DEST_DIR"
 
 cp "$SRC" "$DEST"
 
