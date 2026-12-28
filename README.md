@@ -19,17 +19,21 @@ Rules live in one place. Any project that runs `/discover-rules` gets the applic
 
 ```bash
 # 1. Clone the repo
-git clone <repo-url> ~/Development/Praxis
+git clone https://github.com/echoforgex/praxis ~/Development/Praxis
 
 # 2. Create the config file
 mkdir -p ~/.claude/praxis
 echo "library_path: $HOME/Development/Praxis" > ~/.claude/praxis/config.md
 
 # 3. Copy skills to user-level
-cp ~/Development/Praxis/.claude/skills/*.md ~/.claude/skills/
+for f in ~/Development/Praxis/.claude/skills/*.md; do
+  name=$(basename "$f" .md)
+  mkdir -p ~/.claude/skills/"$name"
+  cp "$f" ~/.claude/skills/"$name"/SKILL.md
+done
 
 # 4. Add bootstrap instruction to ~/.claude/CLAUDE.md
-echo "\nBefore starting any task with 3+ steps, invoke /discover-rules with a brief task description." >> ~/.claude/CLAUDE.md
+echo "Before starting any task with 3+ steps, invoke /discover-rules with a brief task description." >> ~/.claude/CLAUDE.md
 ```
 
 ## Skills
@@ -48,7 +52,7 @@ echo "\nBefore starting any task with 3+ steps, invoke /discover-rules with a br
 Praxis/
   insights/       Raw and refined insight files
   rules/          One rule file per extracted rule; index.md is auto-generated
-  .claude/skills/ Skill files (copy to ~/.claude/skills/ for user-level use)
+  .claude/skills/ Skill files (install as ~/.claude/skills/<name>/SKILL.md)
   CHANGELOG.md
 ```
 

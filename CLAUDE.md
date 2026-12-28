@@ -72,7 +72,7 @@ source_project: <project name or "none">
 ### Promoting to user-level
 
 When skills are ready, promote them by:
-1. Copy `.claude/skills/*.md` → `~/.claude/skills/`
+1. Copy each `.claude/skills/<name>.md` → `~/.claude/skills/<name>/SKILL.md` (Claude Code does not load flat `.md` files there)
 2. Ensure `~/.claude/praxis/config.md` exists with the correct `library_path:`
 3. Document the promotion in `CHANGELOG.md`
 
