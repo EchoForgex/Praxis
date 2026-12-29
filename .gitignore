@@ -11,3 +11,7 @@ __pycache__/
 
 # IDE
 .DS_Store
+
+# Local session notes
+.project-status.md
+.project-status-history.md
