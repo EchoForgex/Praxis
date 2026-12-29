@@ -101,48 +101,6 @@ poetry run alembic upgrade head
 poetry run alembic revision --autogenerate -m "<description>"
 ```
 
-### Port assignments
-
-| Service | Port |
-|---------|------|
-| EchoForge OS | 8000 |
-| echoforge-agent | 8001 |
-| MemForge | 8002 |
-| echoforge-hub | 8003 |
-| **Praxis** | **8004** |
-
 ### Environment
 
-`service/.env` holds `DATABASE_URL`, `PRAXIS_SERVICE_SECRET`, `PORT`, `LOG_LEVEL`.  
-OS accesses Praxis via `PRAXIS_BASE_URL` + `PRAXIS_SERVICE_TOKEN` (see `ProjectOS/.env`).
-
-## Cross-Project Notices
-
-Notices are centralized in `EchoForgeX_Arch/notices/`. This project's ID is `PR`.
-
-**At session start**, check for open notices:
-```bash
-grep -rl "to_id: PR" /Users/jeffreysinason/Development/EchoForgeX_Arch/notices/ 2>/dev/null | xargs grep -l "status: open" 2>/dev/null
-```
-Read and act on any files returned before starting work.
-
-**To file a notice**, write `NOTICE-{YYYY-MM-DD}-PR-{to_id}-{n}.md` in `/Users/jeffreysinason/Development/EchoForgeX_Arch/notices/` with standard front-matter (`from_id: PR`, `status: open`).
-
-## Requesting a Promote
-
-When a session is complete and new code is ready for staging:
-
-1. Get the current SHA: `git rev-parse --short HEAD`
-2. Send: `bridge-spawn POS "promote: service=praxis sha=<sha> env=staging"`
-
-**Multi-service ordered promote** (if a coupled service also needs promoting):
-
-    bridge-spawn POS "promote: services=praxis:<pr-sha>,os:<os-sha> env=staging"
-
-ProjectOS promotes left-to-right with a healthz gate between each. Upstream
-services go first in the list.
-
-Rules:
-- Always use an explicit SHA — never "latest" or a branch name
-- If the promote lock is held, ProjectOS will tell you to retry
-- Arch is notified of every promote result automatically
+`service/.env` holds `DATABASE_URL`, `PRAXIS_SERVICE_SECRET`, `PORT`, `LOG_LEVEL`.

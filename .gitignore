@@ -15,3 +15,6 @@ __pycache__/
 # Local session notes
 .project-status.md
 .project-status-history.md
+
+# Local Claude Code notes
+CLAUDE.local.md
