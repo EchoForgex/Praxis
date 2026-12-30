@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.2.0 — Open-source release (proposed, not yet tagged)
+## v0.2.0 — Open-source release (2026-12-30)
 
 ### Added
 - Apache License 2.0.
