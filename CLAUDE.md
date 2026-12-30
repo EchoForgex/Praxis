@@ -65,6 +65,12 @@ source_project: <project name or "none">
 - `skills/` — content staged for promotion to user-level (`~/.claude/skills/`)
 - `rules/index.md` — auto-generated index of all `status: refined` rules; do not edit by hand
 
+**Check before committing** a change to rules, the index or the skills:
+```bash
+python3 scripts/check-library.py
+```
+It fails if a rule has a tag the `/discover-rules` table lacks, or if the index does not match the rule files.
+
 ### Dynamic rule discovery
 
 `/discover-rules` reads `~/.claude/praxis/config.md` for the library path, loads `rules/index.md` in a single read, matches against task context, then fetches only the relevant rule bodies. The bootstrap instruction that activates this globally lives in `~/.claude/CLAUDE.md`.

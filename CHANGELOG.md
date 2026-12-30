@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.1.2 — Capture from any project (2026-12-30)
+
+### Fixed
+- `/add-insight` and `/refine-insight` now read and write the library named by `library_path`, whichever project they run in. If `library_path` is missing or wrong they stop with a message and write nothing.
+- `/discover-rules`: the signal table now covers every tag that `/refine-insight` offers, plus tags for skill chaining and blog writing.
+
+### Added
+- `/add-insight` and `/refine-insight` tell you when a rule has a tag that `/discover-rules` cannot match.
+- `scripts/check-library.py` fails when a rule has such a tag, or when `rules/index.md` does not match the rule files.
+
+---
+
 ## v0.1.1 — YouTube transcript support (2026-05-02)
 
 ### Changed

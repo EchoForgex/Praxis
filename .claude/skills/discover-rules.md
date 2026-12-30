@@ -43,6 +43,15 @@ Multiple tags may apply. Be liberal — it's better to surface a slightly over-b
 | "3+ steps", "multi-step", "complex task", "several things" | `multi-step-tasks` |
 | "architecture", "design", "decision", "approach" | `architectural-decisions` |
 | "parallel", "concurrent", "multiple agents" | `parallel-research` |
+| "add", "implement", "build", "extend", "feature" | `active-development`, `non-trivial-changes` |
+| "legacy", "old code", "inherited", "untouched for years" | `legacy` |
+| "library", "package", "SDK", "module for others" | `library` |
+| "full stack", "frontend and backend", "end to end" | `fullstack` |
+| "several teams", "large team", "department" | `large-team` |
+| "skill chain", "sub-skill", "orchestrator", "chain skills" | `skill-chaining` |
+| "write a blog post", "draft an article", "whitepaper", "newsletter" | `writing-blog-content`, `tone-decisions` |
+| "edit", "proofread" or "review" with "post", "article", "draft", "copy" | `editing-blog-content`, `reviewing-drafts`, `reviewing-structure`, `content-qa` |
+| "tone", "voice", "sounds like AI" | `tone-decisions`, `content-qa` |
 
 Always include `any` in the inferred set — rules tagged `any` apply regardless of context.
 

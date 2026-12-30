@@ -1,13 +1,23 @@
 ---
 name: add-insight
-description: Capture a new insight into the DevelopmentGuide system. Accepts one or more sources (URLs, pasted text, local files, PDFs, or verbal descriptions). Creates a raw insight file and drafts one rule file per distinct actionable rule found.
+description: Capture a new insight into the Praxis library, from any project. Accepts one or more sources (URLs, pasted text, local files, PDFs, or verbal descriptions). Creates a raw insight file and drafts one rule file per distinct actionable rule found.
 ---
 
 # add-insight
 
-Capture an insight into `insights/` and draft one rule file per distinct actionable rule found in the content.
+Capture an insight into the Praxis library and draft one rule file per distinct actionable rule found in the content.
 
-## Step 1 — Identify all sources
+## Step 1 — Resolve library path
+
+Read `~/.claude/praxis/config.md`. Extract the value of `library_path:`. Then confirm that `{library_path}/insights/` and `{library_path}/rules/` both exist.
+
+If the config file or the value is missing, or either folder does not exist, **stop. Write nothing**, do not search for the library elsewhere, and tell the user:
+
+> Praxis library not found: <what is missing>. Set `library_path: /absolute/path/to/Praxis` in `~/.claude/praxis/config.md`, then run this again.
+
+Every `insights/` and `rules/` path below is inside `{library_path}`. Never read or write those folders in the current project. Source files the user names are still resolved from the current project.
+
+## Step 2 — Identify all sources
 
 The user may provide one or more sources in a single invocation. Collect all of them before fetching anything.
 
@@ -19,7 +29,7 @@ Each source is one of:
 
 If multiple sources are provided, they are treated as co-sources of a single insight — all fetched and combined into one insight file.
 
-## Step 2 — Fetch all sources
+## Step 3 — Fetch all sources
 
 Fetch every source before proceeding. For each:
 
@@ -42,15 +52,15 @@ Fetch every source before proceeding. For each:
 | Code files (`.py`, `.ts`, `.go`, etc.) | Read the file; focus on comments, docstrings, and structural patterns rather than implementation details. |
 | Large files (>500 lines) | Read in relevant sections — ask the user which part contains the insight if unclear. |
 
-## Step 3 — Determine source_project
+## Step 4 — Determine source_project
 
 Ask the user which project this insight is associated with, OR infer it from the current working directory if obvious. If none applies, use `"none"`.
 
-## Step 4 — Create the insight file
+## Step 5 — Create the insight file
 
 One insight file covers all co-sources.
 
-File path: `insights/YYYY-MM-DD-{slug}.md`
+File path: `{library_path}/insights/YYYY-MM-DD-{slug}.md`
 
 - `YYYY-MM-DD`: today's date
 - `{slug}`: 2–5 word kebab-case summary of the overall topic
@@ -72,7 +82,7 @@ For a single source, `sources` is still a list with one entry. For multiple co-s
 
 Body: the combined content from all sources — clearly labeled per source if multiple. Note any fetch limitations (e.g. auth wall on YouTube).
 
-## Step 5 — Identify distinct rules
+## Step 6 — Identify distinct rules
 
 Before drafting, analyze the combined insight content and identify every distinct actionable rule it contains. A distinct rule is one that:
 - Addresses a different behavior, workflow, or decision pattern
@@ -83,11 +93,11 @@ There may be one rule or several. Do not force everything into one rule — capt
 
 List the rules you intend to draft and their proposed slugs before writing files. If a rule is unclear, note it.
 
-## Step 6 — Draft one rule file per distinct rule
+## Step 7 — Draft one rule file per distinct rule
 
-For each rule identified in Step 5, create a separate file.
+For each rule identified in Step 6, create a separate file.
 
-File path: `rules/{descriptive-slug}.md`
+File path: `{library_path}/rules/{descriptive-slug}.md`
 
 Use a descriptive slug specific to that rule — not the insight slug. If two rules come from the same insight, they get different, meaningful names (e.g. `codex-rescue-subagent.md` and `codex-adversarial-review.md`).
 
@@ -104,16 +114,17 @@ source_project: <project name or "none">
 
 Body: one short paragraph. Direct instruction ("When X, do Y. Reason: Z."). Under 100 words.
 
-If `applies_when` is not clear from the content, leave it as `[]` and flag it in the report.
+For `applies_when`, use only tags from the signal → tag table in `{library_path}/.claude/skills/discover-rules.md`, plus `any`. `/discover-rules` can never match a tag that table lacks. If no tag there fits, or the content is not clear, leave `applies_when` as `[]` and flag it in the report. If the user asks for a tag the table lacks, use it and flag it in the report.
 
-## Step 7 — Update index
+## Step 8 — Update index
 
-Invoke `/update-index` to rebuild `rules/index.md`. New rules will be excluded until refined, but this keeps the index consistent.
+Invoke `/update-index` to rebuild `{library_path}/rules/index.md`. New rules will be excluded until refined, but this keeps the index consistent.
 
-## Step 8 — Report
+## Step 9 — Report
 
 Tell the user:
-- Path of the insight file created and how many sources it captured
+- Full path of the insight file created and how many sources it captured
 - List of all rule files drafted with a one-line summary of each
 - Any frontmatter fields left blank that need human review (especially `applies_when` and `tags`)
+- Any `applies_when` tag that is not in the `/discover-rules` table: name the tag, and say the rule cannot be found by it until a row for it is added to the table
 - Any fetch limitations encountered (e.g. auth wall on social platforms)
