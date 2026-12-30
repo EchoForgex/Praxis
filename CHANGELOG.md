@@ -15,6 +15,9 @@
 - `CLAUDE.md` is shorter and keeps only what contributors need.
 - Local session notes and `tasks/` are no longer tracked.
 
+### Removed
+- The `service/` directory: an unused HTTP rules service. It was never part of a tagged release, and the skills, the rules and the setup never used it. The last commit that contains it is `33769c759b0cabe3fec39cafd80de75737dbd7ca`.
+
 ### Fixed
 - Setup instructions install each skill as `~/.claude/skills/<name>/SKILL.md`. Claude Code does not load the flat files the earlier instructions created. **If you installed v0.1.1 or earlier, run step 3 of the README setup again.**
 - `/add-insight` and `/refine-insight` now read and write the library named by `library_path`, whichever project they run in. If `library_path` is missing or wrong they stop with a message and write nothing.
