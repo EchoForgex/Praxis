@@ -56,6 +56,12 @@ Praxis/
   CHANGELOG.md
 ```
 
+## Contributing
+
+Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), which explains how to add a rule and record its source. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+To report a security problem, follow [SECURITY.md](SECURITY.md).
+
 ## Versioning
 
 See [CHANGELOG.md](CHANGELOG.md).

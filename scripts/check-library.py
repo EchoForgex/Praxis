@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that every rule can be found, and that rules/index.md matches the rules.
+"""Check that every rule can be found, rules/index.md matches the rules, and skills are valid.
 
 Usage: python3 scripts/check-library.py [library_path]   (default: this repo)
 
@@ -9,6 +9,7 @@ Fails (exit 1) when:
   - /refine-insight offers a tag that the table lacks
   - rules/index.md is missing a refined rule, lists one that is not refined, or
     has different tags or a different summary (a shortened summary is accepted)
+  - a skill has no description, or its name differs from its file name
 """
 import re
 import sys
@@ -53,6 +54,14 @@ def main():
                 if tag not in table:
                     problems.append(f"refine-insight offers tag '{tag}', which the discover-rules table lacks")
 
+    skill_files = sorted(skills.glob("*.md"))
+    for path in skill_files:
+        fields, _ = parse(path)
+        if fields.get("name") != path.stem:
+            problems.append(f"skill {path.name}: name in the frontmatter differs from the file name")
+        if not fields.get("description"):
+            problems.append(f"skill {path.name}: no description")
+
     index = {}
     for line in (root / "rules" / "index.md").read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|", 3)]
@@ -95,7 +104,7 @@ def main():
 
     for problem in problems:
         print(f"FAIL {problem}")
-    print(f"{count} rules checked, {len(problems)} problem(s)")
+    print(f"{count} rules and {len(skill_files)} skills checked, {len(problems)} problem(s)")
     return 1 if problems else 0
 
 

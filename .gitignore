@@ -16,5 +16,8 @@ __pycache__/
 .project-status.md
 .project-status-history.md
 
+# Local working notes
+tasks/
+
 # Local Claude Code notes
 CLAUDE.local.md

@@ -33,6 +33,8 @@ This annotation layer is what enables dynamic selection — `/discover-rules` re
 
 ### Adding new content
 
+Record every rule's source, and write rules and insights in your own words. See `CONTRIBUTING.md`.
+
 Use `/add-insight` to capture anything worth keeping — paste text, give a URL (web page, GitHub repo, YouTube, social post), or describe it verbally. The skill creates a raw insight file and drafts a structured rule for review.
 
 **Insight frontmatter** (`insights/YYYY-MM-DD-{slug}.md`):
@@ -69,7 +71,7 @@ source_project: <project name or "none">
 ```bash
 python3 scripts/check-library.py
 ```
-It fails if a rule has a tag the `/discover-rules` table lacks, or if the index does not match the rule files.
+It fails if a rule has a tag the `/discover-rules` table lacks, if the index does not match the rule files, or if a skill lacks a valid name or description. CI runs the same check on every push and pull request.
 
 ### Dynamic rule discovery
 
@@ -84,8 +86,10 @@ When skills are ready, promote them by:
 
 ### Task tracking
 
+`tasks/` holds local working notes and is not tracked in git. Create the files if you need them:
+
 - `tasks/todo.md` — current session work
-- `tasks/lessons.md` — local correction log; read this at session start for context on past corrections
+- `tasks/lessons.md` — local correction log; if it exists, read it at session start for context on past corrections
 
 ## HTTP Service (`service/`)
 

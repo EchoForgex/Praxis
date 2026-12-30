@@ -1,14 +1,22 @@
 # Changelog
 
-## v0.1.2 — Capture from any project (2026-12-30)
-
-### Fixed
-- `/add-insight` and `/refine-insight` now read and write the library named by `library_path`, whichever project they run in. If `library_path` is missing or wrong they stop with a message and write nothing.
-- `/discover-rules`: the signal table now covers every tag that `/refine-insight` offers, plus tags for skill chaining and blog writing.
+## v0.2.0 — Open-source release (proposed, not yet tagged)
 
 ### Added
+- Apache License 2.0.
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue templates for bugs and rule suggestions, and a pull request template.
+- `scripts/check-library.py` fails when a rule has a tag that `/discover-rules` cannot match, when `rules/index.md` does not match the rule files, or when a skill lacks a valid name or description. It runs on every push and pull request.
 - `/add-insight` and `/refine-insight` tell you when a rule has a tag that `/discover-rules` cannot match.
-- `scripts/check-library.py` fails when a rule has such a tag, or when `rules/index.md` does not match the rule files.
+- `scripts/promote-skill.sh` copies a staged skill to `~/.claude/skills/<name>/SKILL.md`.
+
+### Changed
+- `CLAUDE.md` is shorter and keeps only what contributors need.
+- Local session notes and `tasks/` are no longer tracked.
+
+### Fixed
+- Setup instructions install each skill as `~/.claude/skills/<name>/SKILL.md`. Claude Code does not load the flat files the earlier instructions created. **If you installed v0.1.1 or earlier, run step 3 of the README setup again.**
+- `/add-insight` and `/refine-insight` now read and write the library named by `library_path`, whichever project they run in. If `library_path` is missing or wrong they stop with a message and write nothing.
+- `/discover-rules`: the signal table now covers every tag that `/refine-insight` offers, plus tags for skill chaining and blog writing.
 
 ---
 
