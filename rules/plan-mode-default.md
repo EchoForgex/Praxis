@@ -9,8 +9,8 @@ source_project: seed
 
 # Plan Mode Default
 
-Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions).
+Use plan mode first when a task will take three or more steps or involves a design choice.
 
-If something goes sideways mid-task, STOP and re-plan immediately — don't keep patching forward.
+If the work stops matching the plan, for example because an assumption was wrong or a fix broke something else, make no more edits. Return to planning and write a new plan from what you now know.
 
-Use plan mode for verification steps, not just building. Write detailed specs upfront to reduce ambiguity.
+Plan how you will check the result as well as how you will build it. Name the files, behavior and edge cases involved, so that little is left to guess once coding starts.

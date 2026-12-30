@@ -9,8 +9,8 @@ source_project: seed
 
 # Subagent Strategy
 
-Use subagents liberally to keep the main context window clean.
+Hand side work to subagents so the main conversation holds only what it needs for decisions.
 
-Offload research, exploration, and parallel analysis to subagents. For complex problems, throw more compute at it via subagents. One task per subagent for focused execution.
+Good candidates are codebase searches, reading documentation, and questions that can be investigated at the same time. When a problem is hard, assign several subagents to different parts of it or to different approaches.
 
-Context degrades when research, debugging, planning, and implementation share one thread — separate them.
+Give each one a single question with clear limits, and ask for a short answer back. Search output and dead ends then stay out of the main thread.

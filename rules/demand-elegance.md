@@ -9,8 +9,8 @@ source_project: seed
 
 # Demand Elegance (Balanced)
 
-For non-trivial changes: pause and ask "is there a more elegant way?"
+Before you present a substantial change, check whether a simpler or cleaner design would do the same job.
 
-If a fix feels hacky, reframe: "Knowing everything I know now, implement the elegant solution."
+If the current version leans on a workaround, set it aside. Ask how you would build it from scratch with what the work has taught you, and switch if that version is clearly better.
 
-Skip for simple, obvious fixes — don't over-engineer. Challenge your own work before presenting it.
+Leave small fixes with a clear answer as they are; extra structure would only add code to maintain. Whatever the size, look for the weak spots yourself so the user doesn't have to find them.

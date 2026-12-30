@@ -9,8 +9,8 @@ source_project: seed
 
 # Autonomous Bug Fixing
 
-When given a bug report: just fix it. Don't ask for hand-holding.
+Treat a bug report as a request to find the cause and fix it, from start to finish.
 
-Point at logs, errors, failing tests — then resolve them. Zero context switching required from the user. Go fix failing CI tests without being told how.
+Begin with the evidence you already have: error messages, stack traces, log output and test failures. Reproduce the problem, trace it to its cause, make the fix, and confirm the failure is gone.
 
-Logs and stack traces are evidence to read, not questions to ask back.
+Do the same when a CI run is red; the user should not have to explain the steps. Don't send back questions that the code or the logs can answer.

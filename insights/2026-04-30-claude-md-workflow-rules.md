@@ -1,8 +1,12 @@
 ---
 date: 2026-04-30
 sources:
-  - url: paste
-    type: paste
+  - url: https://x.com/bcherny/status/2017742741636321619
+    type: social-twitter
+  - url: https://howborisusesclaudecode.com/
+    type: web
+  - url: https://github.com/dsnchz/solid-uplot/blob/5feb68e318284d717c3380803986f7b512597357/AGENTS.md
+    type: github
 source_project: seed
 status: refined
 tags: [claude-code, workflow, planning, verification, debugging, subagents]
@@ -10,32 +14,36 @@ tags: [claude-code, workflow, planning, verification, debugging, subagents]
 
 # Claude Code Workflow Rules (Seed Insight)
 
-Source: personal practice / community post
+## Where these rules come from
 
-## The Six Rules
+None of the six ideas originated with Praxis or EchoForgeX.
 
-### Plan Mode by Default
-Models patch forward by instinct. They rarely back up and re-plan when something goes wrong. Forcing plan mode on any task with three or more steps cuts the cascade where each fix introduces two more problems.
+- **Ideas:** many of them appear in Boris Cherny's public posts on using Claude Code, mainly his thread of 31 January 2026 (first link). X could not be read directly, so the thread was read through a fan-made transcription (second link), which is not affiliated with Anthropic.
+- **Structure:** the six headings come from a community CLAUDE.md template that has been copied into many public repositories. We could not identify its author. The third link is one early copy, dated 2 February 2026; we do not know that its repository is where the template began. Some copies name Cherny as the author, but we found no proof of that.
+
+Neither source has endorsed this project. The rules and the notes below were rewritten in our own words on 30 December 2026. Earlier versions followed the template's wording closely.
+
+## What each rule is for
+
+### Plan Mode Default
+A plan is cheap to change and half-finished code is not. The rule asks for a plan before larger work, and for a fresh plan when the first one turns out to be wrong.
 
 ### Subagent Strategy
-Context degrades when research, debugging, planning, and implementation share one thread. One task per subagent, clean return.
+Everything a session reads takes up room in its context. A subagent can do the reading elsewhere and return only its conclusion.
 
 ### Self-Improvement Loop
-The most underrated rule. Without it, every session is stateless and you correct the same mistakes for weeks. With it, `tasks/lessons.md` becomes per-project memory the next session reads before doing anything.
+Corrections made in conversation end with the session. A file in the project gives the next session a way to see them.
 
 ### Verification Before Done
-The staff engineer line is the lever. It reframes the bar from "plausible output" to "would survive review." That single shift produces measurably better code.
+Code can look correct and still fail. The rule asks for evidence first, then for a critical read of the diff.
 
 ### Demand Elegance (Balanced)
-"Knowing everything I know now" is the useful reframe. It forces a second pass with full context, which usually beats the first attempt.
+The first working version is written before the problem is fully understood. A second look can use what was learned along the way. "Balanced" is the limit: a small fix does not need a redesign.
 
 ### Autonomous Bug Fixing
-Kills the "what would you like me to do?" reflex. Logs and stack traces are evidence to read, not questions to ask back.
+An error message or a failing test often contains enough to start an investigation, so the agent should begin there and not with a question to the user.
 
-## Task File Conventions
-- `tasks/todo.md` — per-session state
-- `tasks/lessons.md` — per-project memory
+## Files the rules use
 
-## Status
-- Refined rules extracted to `rules/`
-- Applicable to: all project types, all team sizes
+- `tasks/lessons.md` holds the corrections recorded for one project.
+- `tasks/todo.md` can hold the working plan for the current session.

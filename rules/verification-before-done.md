@@ -9,8 +9,8 @@ source_project: seed
 
 # Verification Before Done
 
-Never mark a task complete without proving it works.
+Before you call a task finished, gather evidence that the change does what was asked.
 
-Diff behavior between main and your changes when relevant. Ask yourself: "Would a staff engineer approve this?" Run tests, check logs, demonstrate correctness.
+Run the tests that cover it, try the changed behavior, and look through the logs for errors. If existing behavior could be affected, compare the result with the main branch and confirm that only the intended differences appear.
 
-The bar is "would survive review" — not "plausible output."
+Then read the diff as a demanding senior reviewer would, and fix anything they would send back. Include the evidence in your report to the user; code that looks right is not evidence.
