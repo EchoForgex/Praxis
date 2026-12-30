@@ -10,7 +10,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current Status
 
-6 seed rules in library. Bootstrap instruction is live in `~/.claude/CLAUDE.md`. Next: review seed rules for promotion to `~/.claude/skills/`.
+6 seed rules in library, adapted from public sources that are credited in `README.md` and the seed insight. Bootstrap instruction is live in `~/.claude/CLAUDE.md`. Next: review seed rules for promotion to `~/.claude/skills/`.
 
 ## Architecture Intent
 

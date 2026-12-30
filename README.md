@@ -62,6 +62,10 @@ Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), which 
 
 To report a security problem, follow [SECURITY.md](SECURITY.md).
 
+## Credits
+
+The ideas in the six starter rules are not ours. Many come from Boris Cherny's public posts on using Claude Code, mainly his [thread of 31 January 2026](https://x.com/bcherny/status/2017742741636321619), which we read through a [fan-made transcription](https://howborisusesclaudecode.com/). The six headings come from a widely shared community template whose author we could not identify ([one early copy](https://github.com/dsnchz/solid-uplot/blob/5feb68e318284d717c3380803986f7b512597357/AGENTS.md)). The wording here is our own, and none of these sources has endorsed Praxis.
+
 ## Versioning
 
 See [CHANGELOG.md](CHANGELOG.md).

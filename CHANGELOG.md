@@ -10,6 +10,8 @@
 - `scripts/promote-skill.sh` copies a staged skill to `~/.claude/skills/<name>/SKILL.md`.
 
 ### Changed
+- The six starter rules and their insight are rewritten in our own words. Earlier versions closely followed the wording of a public community template without crediting it. The rule names, file names and tags are the same.
+- The README and the insight now credit the sources: Boris Cherny's public posts for many of the ideas, and a community template by an unidentified author for the six headings.
 - `CLAUDE.md` is shorter and keeps only what contributors need.
 - Local session notes and `tasks/` are no longer tracked.
 
